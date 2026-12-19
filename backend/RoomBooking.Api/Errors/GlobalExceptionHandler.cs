@@ -18,6 +18,8 @@ public class GlobalExceptionHandler(
     {
         var (status, title) = exception switch
         {
+            BookingValidationException => (StatusCodes.Status400BadRequest, "Invalid booking"),
+            BookingConflictException => (StatusCodes.Status409Conflict, "Booking conflict"),
             NotFoundException => (StatusCodes.Status404NotFound, "Not found"),
             _ => (StatusCodes.Status500InternalServerError, "Unexpected error"),
         };
