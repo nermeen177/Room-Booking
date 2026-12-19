@@ -16,6 +16,20 @@ public class RoomsController(IRoomService roomService, IBookingService bookingSe
     public async Task<IActionResult> GetRooms(CancellationToken cancellationToken) =>
         Ok(await roomService.GetAllAsync(cancellationToken));
 
+    /// <summary>
+    /// Finds rooms that are free for a time slot (local times, e.g. 2030-01-07T10:00:00)
+    /// and have at least the given capacity.
+    /// </summary>
+    [HttpGet("available")]
+    [ProducesResponseType<IReadOnlyList<RoomResponse>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetAvailableRooms(
+        [FromQuery, Required] DateTime? start,
+        [FromQuery, Required] DateTime? end,
+        [FromQuery, Range(1, int.MaxValue, ErrorMessage = "Minimum capacity must be at least 1.")] int minCapacity = 1,
+        CancellationToken cancellationToken = default) =>
+        Ok(await roomService.GetAvailableAsync(start!.Value, end!.Value, minCapacity, cancellationToken));
+
     /// <summary>Lists a room's bookings for one day (date as yyyy-MM-dd), ordered by start time.</summary>
     [HttpGet("{id:int}/bookings")]
     [ProducesResponseType<IReadOnlyList<BookingResponse>>(StatusCodes.Status200OK)]

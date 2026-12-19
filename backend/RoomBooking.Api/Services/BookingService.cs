@@ -12,10 +12,7 @@ public class BookingService(AppDbContext db, TimeProvider timeProvider) : IBooki
     // can't both pass the check. Enough for a single API instance; see the README for scaling out.
     private static readonly SemaphoreSlim CreateLock = new(1, 1);
 
-    /// <summary>
-    /// Current office-local wall-clock time in whole minutes, matching how booking times are stored.
-    /// </summary>
-    private DateTime Now => BookingRules.TruncateToMinute(timeProvider.GetLocalNow().DateTime);
+    private DateTime Now => timeProvider.GetOfficeNow();
 
     public async Task<IReadOnlyList<BookingResponse>> GetForRoomOnDateAsync(
         int roomId, DateOnly date, CancellationToken cancellationToken)
