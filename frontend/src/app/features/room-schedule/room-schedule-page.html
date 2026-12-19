@@ -1,0 +1,107 @@
+<a class="back-link" routerLink="/rooms">← All rooms</a>
+
+<header class="page-header">
+  <div>
+    <h1>{{ room()?.name ?? 'Room schedule' }}</h1>
+    @if (room(); as room) {
+      <p class="room-meta">
+        <span class="badge">{{ room.capacity }} people</span>
+        <span class="badge neutral">Floor {{ room.floor }}</span>
+      </p>
+    }
+  </div>
+
+  <div class="date-controls">
+    <button type="button" class="secondary small" aria-label="Previous day" (click)="shiftDate(-1)">
+      ←
+    </button>
+    <input
+      type="date"
+      aria-label="Date"
+      [value]="selectedDate()"
+      (change)="changeDate($any($event.target).value)"
+    />
+    <button type="button" class="secondary small" aria-label="Next day" (click)="shiftDate(1)">
+      →
+    </button>
+    <button type="button" class="secondary small" [disabled]="isToday()" (click)="goToToday()">
+      Today
+    </button>
+  </div>
+</header>
+
+<div class="schedule-layout">
+  <section class="card">
+    <h2>{{ selectedDate() | date: 'EEEE, d MMMM y' }}</h2>
+
+    @if (cancelError(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+
+    @if (loading()) {
+      <p class="state">Loading bookings…</p>
+    } @else if (error(); as message) {
+      <p class="error" role="alert">
+        {{ message }}
+        <button type="button" class="secondary small" (click)="reload()">Retry</button>
+      </p>
+    } @else if (bookings().length === 0) {
+      <p class="state">No bookings for this day. The room is free all day.</p>
+    } @else {
+      <ul class="booking-list">
+        @for (booking of bookings(); track booking.id) {
+          <li class="booking" [class.finished]="status(booking) === 'finished'">
+            <span class="booking-time">
+              {{ booking.startTime | date: 'HH:mm' }}
+              <span class="muted">– {{ booking.endTime | date: 'HH:mm' }}</span>
+            </span>
+            <span class="booking-details">
+              <strong>{{ booking.title }}</strong>
+              <span class="muted">Booked by {{ booking.bookedBy }}</span>
+            </span>
+            @switch (status(booking)) {
+              @case ('upcoming') {
+                <button
+                  type="button"
+                  class="danger small"
+                  [disabled]="cancellingId() === booking.id"
+                  (click)="askToCancel(booking)"
+                >
+                  {{ cancellingId() === booking.id ? 'Cancelling…' : 'Cancel' }}
+                </button>
+              }
+              @case ('in-progress') {
+                <span class="badge success">In progress</span>
+              }
+              @default {
+                <span class="badge neutral">Finished</span>
+              }
+            }
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <section class="card">
+    <h2>Book this room</h2>
+    <app-booking-form [roomId]="roomId()" [date]="selectedDate()" (scheduleChanged)="reload()" />
+  </section>
+</div>
+
+@if (bookingToCancel(); as booking) {
+  <app-confirm-dialog
+    heading="Cancel this booking?"
+    [message]="
+      '“' +
+      booking.title +
+      '” at ' +
+      (booking.startTime | date: 'HH:mm') +
+      ' will be removed and the slot freed. This can’t be undone.'
+    "
+    confirmLabel="Cancel booking"
+    dismissLabel="Keep booking"
+    (confirmed)="confirmCancel()"
+    (dismissed)="keepBooking()"
+  />
+}

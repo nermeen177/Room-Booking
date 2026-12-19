@@ -1,0 +1,97 @@
+.back-link {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.room-meta {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.date-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+.date-controls input {
+  width: auto;
+}
+
+/* Schedule beside the form on wide screens, stacked on narrow ones. */
+.schedule-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 52rem) {
+  .schedule-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.booking-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0 0.75rem 0.9rem;
+  border-left: 3px solid var(--color-primary);
+}
+
+.booking + .booking {
+  margin-top: 0.6rem;
+}
+
+.booking.finished {
+  border-left-color: var(--color-border);
+}
+
+.booking.finished .booking-details strong {
+  color: var(--color-muted);
+}
+
+.booking-time {
+  flex: 0 0 6.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.booking-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+.booking-details strong {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+/* On phones the time gets its own line so the title is not squeezed. */
+@media (max-width: 30rem) {
+  .booking {
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .booking-time {
+    flex-basis: 100%;
+  }
+}

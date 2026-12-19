@@ -1,0 +1,19 @@
+.search-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+
+.form-footer {
+  grid-column: 1 / -1;
+}
+
+.form-footer p {
+  margin: 0 0 0.75rem;
+}
+
+.results-title {
+  margin-bottom: 0.75rem;
+}

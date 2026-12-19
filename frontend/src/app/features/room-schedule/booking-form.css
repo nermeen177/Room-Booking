@@ -1,0 +1,27 @@
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1rem;
+  align-items: start;
+}
+
+/* Title and "booked by" take the full width; the two times share a row. */
+.booking-form .wide,
+.form-footer {
+  grid-column: 1 / -1;
+}
+
+.form-footer p {
+  margin: 0 0 0.75rem;
+}
+
+.form-footer button {
+  width: 100%;
+}
+
+.hint {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.825rem;
+  text-align: center;
+}

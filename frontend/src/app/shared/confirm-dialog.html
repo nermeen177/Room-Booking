@@ -1,0 +1,20 @@
+<dialog
+  #dialog
+  class="confirm-dialog"
+  aria-labelledby="confirm-dialog-heading"
+  (cancel)="dismissed.emit()"
+  (click)="dismissOnBackdropClick($event)"
+>
+  <div class="confirm-dialog-body">
+    <h2 id="confirm-dialog-heading">{{ heading() }}</h2>
+    @if (message()) {
+      <p class="muted">{{ message() }}</p>
+    }
+    <div class="confirm-dialog-actions">
+      <button type="button" class="secondary" (click)="dismissed.emit()">{{ dismissLabel() }}</button>
+      <button type="button" class="danger-solid" (click)="confirmed.emit()">
+        {{ confirmLabel() }}
+      </button>
+    </div>
+  </div>
+</dialog>

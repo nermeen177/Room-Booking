@@ -1,0 +1,53 @@
+<form class="booking-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <label class="wide">
+    Title
+    <input type="text" formControlName="title" [attr.maxlength]="maxTextLength" />
+    @if (showError('title')) {
+      <span class="field-error">Enter a title.</span>
+    }
+  </label>
+
+  <label class="wide">
+    Booked by
+    <input
+      type="text"
+      formControlName="bookedBy"
+      placeholder="Name or email"
+      [attr.maxlength]="maxTextLength"
+    />
+    @if (showError('bookedBy')) {
+      <span class="field-error">Enter your name or email.</span>
+    }
+  </label>
+
+  <label>
+    Start time
+    <input type="time" formControlName="startTime" [min]="openingTime" [max]="closingTime" />
+    @if (showError('startTime')) {
+      <span class="field-error">Choose a start time.</span>
+    }
+  </label>
+
+  <label>
+    End time
+    <input type="time" formControlName="endTime" [min]="openingTime" [max]="closingTime" />
+    @if (showError('endTime')) {
+      <span class="field-error">Choose an end time.</span>
+    }
+  </label>
+
+  <div class="form-footer">
+    @if (slotError; as message) {
+      <p class="field-error" role="alert">{{ message }}</p>
+    }
+    @if (apiError(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+    @if (successMessage(); as message) {
+      <p class="success" role="status">{{ message }}</p>
+    }
+
+    <button type="submit" [disabled]="saving()">{{ saving() ? 'Booking…' : 'Book room' }}</button>
+    <span class="muted hint">Working hours {{ openingTime }}–{{ closingTime }}, up to 4 hours.</span>
+  </div>
+</form>

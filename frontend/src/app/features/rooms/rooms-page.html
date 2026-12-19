@@ -1,0 +1,32 @@
+<header class="page-header">
+  <div>
+    <h1>Meeting rooms</h1>
+    <p class="muted">Pick a room to see its schedule and book a slot.</p>
+  </div>
+</header>
+
+@if (loading()) {
+  <p class="state">Loading rooms…</p>
+} @else if (error(); as message) {
+  <p class="error" role="alert">
+    {{ message }}
+    <button type="button" class="secondary small" (click)="loadRooms()">Retry</button>
+  </p>
+} @else if (rooms().length === 0) {
+  <p class="state">No rooms are available.</p>
+} @else {
+  <ul class="card-grid">
+    @for (room of rooms(); track room.id) {
+      <li>
+        <a class="card room-card" [routerLink]="['/rooms', room.id]">
+          <h2>{{ room.name }}</h2>
+          <span class="room-meta">
+            <span class="badge">{{ room.capacity }} people</span>
+            <span class="badge neutral">Floor {{ room.floor }}</span>
+          </span>
+          <span class="room-action">View schedule →</span>
+        </a>
+      </li>
+    }
+  </ul>
+}
