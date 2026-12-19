@@ -8,7 +8,6 @@ import { RoomService } from '../../core/room.service';
   selector: 'app-rooms-page',
   imports: [RouterLink],
   templateUrl: './rooms-page.html',
-  styleUrl: './rooms-page.css',
 })
 export class RoomsPage implements OnInit {
   private readonly roomService = inject(RoomService);

@@ -22,7 +22,14 @@ export function toMinutes(time: string): number {
   return hours * 60 + minutes;
 }
 
+/** Moves a "yyyy-MM-dd" date by a number of days (negative goes back). */
+export function addDays(date: string, days: number): string {
+  const result = new Date(`${date}T00:00:00`);
+  result.setDate(result.getDate() + days);
+  return toDateString(result);
+}
+
 /** True when a local date-time string from the API is at or before the current moment. */
-export function hasStarted(localDateTime: string): boolean {
+export function isPast(localDateTime: string): boolean {
   return new Date(localDateTime).getTime() <= Date.now();
 }

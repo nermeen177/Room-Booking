@@ -1,0 +1,43 @@
+.confirm-dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-raised);
+  color: var(--color-text);
+}
+
+.confirm-dialog::backdrop {
+  background: rgb(16 24 40 / 45%);
+}
+
+/* The padding sits on an inner element so that clicks on it are not taken for backdrop clicks. */
+.confirm-dialog-body {
+  padding: 1.5rem;
+}
+
+.confirm-dialog h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.confirm-dialog p {
+  margin: 0;
+}
+
+.confirm-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.danger-solid {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.danger-solid:hover:not(:disabled) {
+  background: #8f1c13;
+  border-color: #8f1c13;
+}

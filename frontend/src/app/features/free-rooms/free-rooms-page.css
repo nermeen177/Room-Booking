@@ -1,9 +1,9 @@
 .search-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0.75rem 1rem;
+  gap: 1rem;
   align-items: start;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .form-footer {
@@ -14,19 +14,6 @@
   margin: 0 0 0.75rem;
 }
 
-.room-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.room-list h2 {
-  margin-bottom: 0.25rem;
-}
-
-.room-list p {
-  margin: 0 0 0.75rem;
+.results-title {
+  margin-bottom: 0.75rem;
 }

@@ -1,5 +1,5 @@
 <form class="booking-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-  <label>
+  <label class="wide">
     Title
     <input type="text" formControlName="title" [attr.maxlength]="maxTextLength" />
     @if (showError('title')) {
@@ -7,7 +7,7 @@
     }
   </label>
 
-  <label>
+  <label class="wide">
     Booked by
     <input
       type="text"

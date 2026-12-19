@@ -1,9 +1,14 @@
 <header class="app-header">
-  <span class="app-title">Room Booking</span>
-  <nav>
-    <a routerLink="/rooms" routerLinkActive="active">Rooms</a>
-    <a routerLink="/free-rooms" routerLinkActive="active">Find a free room</a>
-  </nav>
+  <div class="app-header-inner">
+    <a class="app-brand" routerLink="/rooms">
+      <span class="app-logo" aria-hidden="true">RB</span>
+      Room Booking
+    </a>
+    <nav aria-label="Main">
+      <a routerLink="/rooms" routerLinkActive="active">Rooms</a>
+      <a routerLink="/free-rooms" routerLinkActive="active">Find a free room</a>
+    </nav>
+  </div>
 </header>
 
 <main class="app-main">

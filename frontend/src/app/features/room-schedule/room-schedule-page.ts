@@ -4,14 +4,17 @@ import { Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { toErrorMessage } from '../../core/api-error';
 import { BookingService } from '../../core/booking.service';
-import { hasStarted, today } from '../../core/date-time';
+import { addDays, isPast, today } from '../../core/date-time';
 import { Booking, Room } from '../../core/models';
 import { RoomService } from '../../core/room.service';
+import { ConfirmDialog } from '../../shared/confirm-dialog';
 import { BookingForm } from './booking-form';
+
+type BookingStatus = 'upcoming' | 'in-progress' | 'finished';
 
 @Component({
   selector: 'app-room-schedule-page',
-  imports: [BookingForm, DatePipe, RouterLink],
+  imports: [BookingForm, ConfirmDialog, DatePipe, RouterLink],
   templateUrl: './room-schedule-page.html',
   styleUrl: './room-schedule-page.css',
 })
@@ -27,12 +30,15 @@ export class RoomSchedulePage implements OnDestroy {
 
   protected readonly roomId = computed(() => Number(this.id()));
   protected readonly selectedDate = computed(() => this.date() || today());
+  protected readonly isToday = computed(() => this.selectedDate() === today());
 
   protected readonly room = signal<Room | null>(null);
   protected readonly bookings = signal<Booking[]>([]);
   protected readonly loading = signal(false);
   protected readonly error = signal<string | null>(null);
 
+  /** The booking awaiting confirmation in the cancel dialog, if any. */
+  protected readonly bookingToCancel = signal<Booking | null>(null);
   protected readonly cancellingId = signal<number | null>(null);
   protected readonly cancelError = signal<string | null>(null);
 
@@ -52,22 +58,47 @@ export class RoomSchedulePage implements OnDestroy {
     this.router.navigate([], { queryParams: { date: date || null }, queryParamsHandling: 'merge' });
   }
 
+  protected shiftDate(days: number): void {
+    this.changeDate(addDays(this.selectedDate(), days));
+  }
+
+  protected goToToday(): void {
+    this.changeDate(today());
+  }
+
   protected reload(): void {
     this.loadBookings(this.roomId(), this.selectedDate());
   }
 
-  /** Mirrors the API rule: only bookings that have not started can be cancelled. */
-  protected canCancel(booking: Booking): boolean {
-    return !hasStarted(booking.startTime);
+  protected status(booking: Booking): BookingStatus {
+    if (!isPast(booking.startTime)) {
+      return 'upcoming';
+    }
+    return isPast(booking.endTime) ? 'finished' : 'in-progress';
   }
 
-  protected cancel(booking: Booking): void {
-    if (!confirm(`Cancel "${booking.title}"? This can't be undone.`)) {
+  /** Mirrors the API rule: only bookings that have not started can be cancelled. */
+  protected canCancel(booking: Booking): boolean {
+    return this.status(booking) === 'upcoming';
+  }
+
+  protected askToCancel(booking: Booking): void {
+    this.cancelError.set(null);
+    this.bookingToCancel.set(booking);
+  }
+
+  protected keepBooking(): void {
+    this.bookingToCancel.set(null);
+  }
+
+  protected confirmCancel(): void {
+    const booking = this.bookingToCancel();
+    if (!booking) {
       return;
     }
 
+    this.bookingToCancel.set(null);
     this.cancellingId.set(booking.id);
-    this.cancelError.set(null);
 
     this.bookingService.cancel(booking.id).subscribe({
       next: () => {

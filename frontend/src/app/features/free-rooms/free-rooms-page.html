@@ -1,4 +1,9 @@
-<h1>Find a free room</h1>
+<header class="page-header">
+  <div>
+    <h1>Find a free room</h1>
+    <p class="muted">Search by time slot and the number of people who need a seat.</p>
+  </div>
+</header>
 
 <form class="card search-form" [formGroup]="form" (ngSubmit)="search()" novalidate>
   <label>
@@ -46,22 +51,34 @@
 } @else if (error(); as message) {
   <p class="error" role="alert">
     {{ message }}
-    <button type="button" class="secondary" (click)="search()">Retry</button>
+    <button type="button" class="secondary small" (click)="search()">Retry</button>
   </p>
 } @else if (rooms(); as rooms) {
   @if (rooms.length === 0) {
     <p class="state">No rooms are free for this slot. Try another time or a smaller capacity.</p>
   } @else {
-    <ul class="room-list">
+    <h2 class="results-title">
+      {{ rooms.length }} {{ rooms.length === 1 ? 'room is' : 'rooms are' }} free
+    </h2>
+    <ul class="card-grid">
       @for (room of rooms; track room.id) {
-        <li class="card">
-          <h2>{{ room.name }}</h2>
-          <p class="muted">Floor {{ room.floor }} · {{ room.capacity }} people</p>
-          <a [routerLink]="['/rooms', room.id]" [queryParams]="{ date: searchedDate() }">
-            Open schedule to book
+        <li>
+          <a
+            class="card room-card"
+            [routerLink]="['/rooms', room.id]"
+            [queryParams]="{ date: searchedDate() }"
+          >
+            <h2>{{ room.name }}</h2>
+            <span class="room-meta">
+              <span class="badge">{{ room.capacity }} people</span>
+              <span class="badge neutral">Floor {{ room.floor }}</span>
+            </span>
+            <span class="room-action">Open schedule to book →</span>
           </a>
         </li>
       }
     </ul>
   }
+} @else {
+  <p class="state">Choose a date and time, then search to see which rooms are free.</p>
 }
