@@ -15,6 +15,7 @@
       <li class="card room">
         <h2>{{ room.name }}</h2>
         <p class="muted">Floor {{ room.floor }} · {{ room.capacity }} people</p>
+        <a [routerLink]="['/rooms', room.id]">View schedule</a>
       </li>
     }
   </ul>

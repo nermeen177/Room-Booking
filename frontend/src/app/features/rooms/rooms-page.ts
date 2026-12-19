@@ -1,10 +1,12 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { toErrorMessage } from '../../core/api-error';
 import { Room } from '../../core/models';
 import { RoomService } from '../../core/room.service';
 
 @Component({
   selector: 'app-rooms-page',
+  imports: [RouterLink],
   templateUrl: './rooms-page.html',
   styleUrl: './rooms-page.css',
 })

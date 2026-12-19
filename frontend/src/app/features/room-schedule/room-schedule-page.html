@@ -1,0 +1,58 @@
+<a routerLink="/rooms">← All rooms</a>
+
+<header class="schedule-header">
+  <div>
+    <h1>{{ room()?.name ?? 'Room schedule' }}</h1>
+    @if (room(); as room) {
+      <p class="muted">Floor {{ room.floor }} · {{ room.capacity }} people</p>
+    }
+  </div>
+
+  <label>
+    Date
+    <input type="date" [value]="selectedDate()" (change)="changeDate($any($event.target).value)" />
+  </label>
+</header>
+
+<section class="card">
+  <h2>Bookings on {{ selectedDate() | date: 'EEEE, d MMMM y' }}</h2>
+
+  @if (cancelError(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+
+  @if (loading()) {
+    <p class="state">Loading bookings…</p>
+  } @else if (error(); as message) {
+    <p class="error" role="alert">
+      {{ message }}
+      <button type="button" class="secondary" (click)="reload()">Retry</button>
+    </p>
+  } @else if (bookings().length === 0) {
+    <p class="state">No bookings for this day.</p>
+  } @else {
+    <ul class="booking-list">
+      @for (booking of bookings(); track booking.id) {
+        <li class="booking">
+          <span class="booking-time">
+            {{ booking.startTime | date: 'HH:mm' }} – {{ booking.endTime | date: 'HH:mm' }}
+          </span>
+          <span class="booking-details">
+            <strong>{{ booking.title }}</strong>
+            <span class="muted">Booked by {{ booking.bookedBy }}</span>
+          </span>
+          @if (canCancel(booking)) {
+            <button
+              type="button"
+              class="danger"
+              [disabled]="cancellingId() === booking.id"
+              (click)="cancel(booking)"
+            >
+              {{ cancellingId() === booking.id ? 'Cancelling…' : 'Cancel' }}
+            </button>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>
