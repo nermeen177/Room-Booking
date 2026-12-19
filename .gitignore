@@ -1,0 +1,22 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# SQLite database files (created at startup)
+*.db
+*.db-shm
+*.db-wal
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
