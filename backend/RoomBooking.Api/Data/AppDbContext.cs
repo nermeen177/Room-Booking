@@ -35,10 +35,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     private static readonly Room[] SeedRooms =
     [
-        new() { Id = 1, Name = "Nile", Capacity = 4, Floor = 1 },
-        new() { Id = 2, Name = "Sinai", Capacity = 6, Floor = 1 },
-        new() { Id = 3, Name = "Luxor", Capacity = 8, Floor = 2 },
-        new() { Id = 4, Name = "Alexandria", Capacity = 12, Floor = 2 },
-        new() { Id = 5, Name = "Cairo Boardroom", Capacity = 20, Floor = 3 },
+        new() { Id = 1, Name = "Focus Room", Capacity = 4, Floor = 1 },
+        new() { Id = 2, Name = "Huddle Room", Capacity = 6, Floor = 1 },
+        new() { Id = 3, Name = "Meeting Room", Capacity = 8, Floor = 2 },
+        new() { Id = 4, Name = "Conference Room", Capacity = 12, Floor = 2 },
+        new() { Id = 5, Name = "Boardroom", Capacity = 20, Floor = 3 },
     ];
 }

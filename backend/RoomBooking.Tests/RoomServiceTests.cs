@@ -10,7 +10,7 @@ namespace RoomBooking.Tests;
 
 public sealed class RoomServiceTests : IDisposable
 {
-    // Seeded rooms: 1 Nile (4), 2 Sinai (6), 3 Luxor (8), 4 Alexandria (12), 5 Cairo Boardroom (20).
+    // Seeded rooms: 1 Focus Room (4), 2 Huddle Room (6), 3 Meeting Room (8), 4 Conference Room (12), 5 Boardroom (20).
     private static readonly DateOnly Day = new(2030, 1, 7);
 
     private readonly SqliteConnection _connection = new("DataSource=:memory:");
