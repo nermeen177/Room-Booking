@@ -1,0 +1,21 @@
+<h1>Meeting rooms</h1>
+
+@if (loading()) {
+  <p class="state">Loading rooms…</p>
+} @else if (error(); as message) {
+  <p class="error" role="alert">
+    {{ message }}
+    <button type="button" class="secondary" (click)="loadRooms()">Retry</button>
+  </p>
+} @else if (rooms().length === 0) {
+  <p class="state">No rooms are available.</p>
+} @else {
+  <ul class="room-list">
+    @for (room of rooms(); track room.id) {
+      <li class="card room">
+        <h2>{{ room.name }}</h2>
+        <p class="muted">Floor {{ room.floor }} · {{ room.capacity }} people</p>
+      </li>
+    }
+  </ul>
+}
