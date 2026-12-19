@@ -7,10 +7,11 @@ import { BookingService } from '../../core/booking.service';
 import { hasStarted, today } from '../../core/date-time';
 import { Booking, Room } from '../../core/models';
 import { RoomService } from '../../core/room.service';
+import { BookingForm } from './booking-form';
 
 @Component({
   selector: 'app-room-schedule-page',
-  imports: [DatePipe, RouterLink],
+  imports: [BookingForm, DatePipe, RouterLink],
   templateUrl: './room-schedule-page.html',
   styleUrl: './room-schedule-page.css',
 })

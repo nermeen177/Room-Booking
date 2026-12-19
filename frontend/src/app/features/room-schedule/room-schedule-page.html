@@ -56,3 +56,8 @@
     </ul>
   }
 </section>
+
+<section class="card">
+  <h2>Book this room</h2>
+  <app-booking-form [roomId]="roomId()" [date]="selectedDate()" (scheduleChanged)="reload()" />
+</section>
