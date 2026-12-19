@@ -1,0 +1,25 @@
+# Runs the API and the Angular app together:  docker compose up --build
+#   App:     http://localhost:4200
+#   Swagger: http://localhost:5000/swagger
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: RoomBooking.Api/Dockerfile
+    environment:
+      # Booking times are office-local wall-clock times, so the API must run in the office's zone.
+      TZ: Africa/Cairo
+    ports:
+      - "5000:8080"
+    volumes:
+      - booking-data:/data
+
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "4200:80"
+
+volumes:
+  booking-data:
